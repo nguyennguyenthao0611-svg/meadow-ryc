@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Make a Friend — Meadow Zoo</title>
+  <meta name="description" content="Meadow Zoo 五步驟線上訂購表單：確認購物車商品、輸入收件資料、即時試算運費與禮物包裝、一鍵複製訂單資訊至官方 Instagram 確認。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand-logo" aria-label="Meadow Zoo 首頁">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+            <circle cx="8" cy="8" r="2.2"></circle>
+            <circle cx="16" cy="8" r="2.2"></circle>
+            <circle cx="6" cy="13" r="2"></circle>
+            <circle cx="18" cy="13" r="2"></circle>
+            <ellipse cx="12" cy="15.5" rx="4.5" ry="3.8"></ellipse>
+          </svg>
+        </span>
+        <span>Meadow Zoo</span>
+      </a>
+
+      <div class="header-actions">
+        <button type="button" class="cart-trigger" id="cart-open-btn" aria-label="開啟購物車">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="9" cy="21" r="1"></circle>
+            <circle cx="20" cy="21" r="1"></circle>
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+          </svg>
+          <span class="cart-trigger-text">Cart</span>
+          <span class="cart-badge" id="cart-badge">0</span>
+        </button>
+
+        <button type="button" class="nav-toggle" id="nav-toggle" aria-label="切換導覽選單" aria-expanded="false" aria-controls="primary-nav">
+          <span class="nav-toggle-bars" aria-hidden="true">
+            <span></span>
+            <span></span>
+            <span></span>
+          </span>
+        </button>
+      </div>
+
+      <nav class="site-nav" id="primary-nav" aria-label="主要導覽">
+        <ul class="nav-list">
+          <li><a href="index.html" class="nav-link">Home</a></li>
+          <li><a href="collections.html" class="nav-link">Explore the Zoo</a></li>
+          <li><a href="about.html" class="nav-link">Our Story</a></li>
+          <li><a href="order.html" class="nav-link active" aria-current="page">Make a Friend</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <span class="section-kicker">Make a Friend</span>
+        <h1>五步驟線上預訂你的動物夥伴</h1>
+        <p>確認購物車清單與配送資訊後送出表單，即可一鍵複製訂單摘要至官方 Instagram 完成確認與付款。</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="order-layout-grid">
+          <!-- 左側：Step 1 & Step 2 -->
+          <div>
+            <!-- Step 1 -->
+            <section class="order-step-card" aria-labelledby="step1-title">
+              <div class="step-heading">
+                <span class="step-number">Step 1</span>
+                <h2 id="step1-title" style="margin-bottom: 0; font-size: 1.25rem;">Choose Your Friends（確認訂購商品清單）</h2>
+              </div>
+
+              <div class="order-cart-list" id="order-cart-list">
+                <!-- 由 script.js 動態渲染購物車商品 -->
+              </div>
+
+              <div class="quick-add-bar">
+                <label for="quick-add-select" style="font-weight: 700;">加選其他季節夥伴（快速補加至清單）</label>
+                <div class="quick-add-controls">
+                  <select id="quick-add-select" class="form-control">
+                    <!-- 由 script.js 填入商品選項 -->
+                  </select>
+                  <button type="button" class="btn btn-secondary" id="quick-add-btn">加入清單</button>
+                </div>
+              </div>
+            </section>
+
+            <!-- Step 2 -->
+            <section class="order-step-card" aria-labelledby="step2-title">
+              <div class="step-heading">
+                <span class="step-number">Step 2</span>
+                <h2 id="step2-title" style="margin-bottom: 0; font-size: 1.25rem;">Enter Your Details（填寫收件資料）</h2>
+              </div>
+
+              <div id="order-error" class="alert-box alert-error" role="alert" style="display: none;"></div>
+
+              <form id="order-form" novalidate>
+                <div class="form-grid">
+                  <div class="form-field">
+                    <label for="customer-name">收件人姓名 <span class="required-mark">*</span></label>
+                    <input type="text" id="customer-name" name="customerName" class="form-control" placeholder="例：林小雨" required>
+                  </div>
+
+                  <div class="form-field">
+                    <label for="customer-phone">聯絡電話 <span class="required-mark">*</span></label>
+                    <input type="tel" id="customer-phone" name="customerPhone" class="form-control" placeholder="例：0912-345-678" required>
+                  </div>
+
+                  <div class="form-field">
+                    <label for="customer-email">Email（與 IG 帳號二選一必填）</label>
+                    <input type="email" id="customer-email" name="customerEmail" class="form-control" placeholder="example@email.com">
+                  </div>
+
+                  <div class="form-field">
+                    <label for="customer-ig">Instagram 帳號（與 Email 二選一必填）</label>
+                    <input type="text" id="customer-ig" name="customerIg" class="form-control" placeholder="例：@your_account">
+                  </div>
+
+                  <div class="form-field">
+                    <label for="shipping-method">配送方式 <span class="required-mark">*</span></label>
+                    <select id="shipping-method" name="shippingMethod" class="form-control" required>
+                      <option value="cvs">7-ELEVEN／全家超商取貨（NT$ 60）</option>
+                      <option value="delivery">宅配到府（NT$ 100）</option>
+                    </select>
+                  </div>
+
+                  <div class="form-field">
+                    <label for="shipping-address">收件地址／超商門市 <span class="required-mark">*</span></label>
+                    <input type="text" id="shipping-address" name="shippingAddress" class="form-control" placeholder="超商請填門市名稱與店號，宅配請填完整地址" required>
+                  </div>
+
+                  <div class="form-field form-field-full">
+                    <label class="checkbox-field" for="gift-wrap">
+                      <input type="checkbox" id="gift-wrap" name="giftWrap">
+                      <span><strong>加購禮物包裝（+ NT$ 50）</strong> — 含禮物盒、裝飾包裝與祝福小卡</span>
+                    </label>
+                  </div>
+
+                  <div class="form-field form-field-full">
+                    <label for="order-notes">訂單備註（選填）</label>
+                    <textarea id="order-notes" name="orderNotes" class="form-control" placeholder="例如：小卡祝福語內容、希望配送時段等"></textarea>
+                  </div>
+                </div>
+              </form>
+            </section>
+          </div>
+
+          <!-- 右側：Step 3 即時自動試算 -->
+          <aside class="order-summary-sticky" aria-labelledby="step3-title">
+            <section class="order-step-card">
+              <div class="step-heading">
+                <span class="step-number">Step 3</span>
+                <h2 id="step3-title" style="margin-bottom: 0; font-size: 1.25rem;">Review Your Order（即時自動試算）</h2>
+              </div>
+
+              <div class="shipping-notice" id="order-shipping-notice">
+                商品小計滿 NT$ 1,200 即享免運優惠！
+              </div>
+
+              <div class="summary-rows">
+                <div class="summary-row">
+                  <span>商品小計</span>
+                  <strong id="summary-subtotal">NT$ 0</strong>
+                </div>
+                <div class="summary-row">
+                  <span>禮物包裝費</span>
+                  <strong id="summary-gift">NT$ 0</strong>
+                </div>
+                <div class="summary-row">
+                  <span>運費</span>
+                  <strong id="summary-shipping">NT$ 0</strong>
+                </div>
+                <div class="summary-row summary-row-total">
+                  <span>訂單總金額</span>
+                  <span id="summary-total">NT$ 0</span>
+                </div>
+              </div>
+
+              <p class="form-hint">確認付款後約 2～3 個工作天內出貨，出貨後 1～3 個工作天送達。</p>
+
+              <button type="submit" form="order-form" class="btn btn-primary btn-block" id="submit-order-btn">
+                送出訂購單（Confirm Your Order）
+              </button>
+            </section>
+          </aside>
+        </div>
+
+        <!-- Step 4 & Step 5：模擬訂單確認摘要與一鍵複製 -->
+        <section class="confirmation-box" id="order-confirmation" aria-labelledby="step4-title">
+          <div class="step-heading">
+            <span class="step-number">Step 4</span>
+            <h2 id="step4-title" style="margin-bottom: 0; font-size: 1.3rem;">Confirm Your Order（模擬訂單確認摘要）</h2>
+          </div>
+
+          <div class="alert-box alert-info">
+            本頁面為前端訂購摘要展示，實際訂單與付款將透過官方 Instagram（@meadowzoo.official）確認。
+          </div>
+
+          <pre class="confirmation-pre" id="confirmation-summary-text"></pre>
+
+          <div class="step-heading" style="margin-top: 1.25rem;">
+            <span class="step-number">Step 5</span>
+            <h3 style="margin-bottom: 0; font-size: 1.2rem;">Contact Meadow Zoo（複製摘要並聯絡客服）</h3>
+          </div>
+
+          <div class="step5-actions">
+            <button type="button" class="btn btn-secondary" id="copy-order-btn">一鍵複製訂單資訊</button>
+            <a href="https://www.instagram.com/meadowzoo.official/" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+              前往官方 Instagram (@meadowzoo.official)
+            </a>
+          </div>
+          <p class="copy-feedback" id="copy-feedback" role="status" aria-live="polite"></p>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <div class="footer-brand">Meadow Zoo</div>
+        <p class="footer-slogan">A Friend for Every Season · © 2026 Meadow Zoo. All rights reserved.</p>
+      </div>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="collections.html">Explore the Zoo</a>
+        <a href="about.html">Our Story</a>
+        <a href="https://www.instagram.com/meadowzoo.official/" target="_blank" rel="noopener noreferrer">Instagram @meadowzoo.official</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 全站共用購物車 Modal -->
+  <div class="modal-backdrop" id="cart-modal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="cart-modal-title">
+    <div class="modal-dialog modal-dialog-cart">
+      <div class="modal-header">
+        <h2 id="cart-modal-title" style="margin-bottom: 0; font-size: 1.35rem; color: var(--color-primary);">你的 Meadow Zoo 購物車</h2>
+        <button type="button" class="modal-close" id="cart-close-btn" aria-label="關閉購物車">×</button>
+      </div>
+      <div id="cart-modal-body"></div>
+    </div>
+  </div>
+
+  <div class="toast-banner" id="toast-banner" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>

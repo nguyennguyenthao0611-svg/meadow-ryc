@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Our Story — Meadow Zoo</title>
+  <meta name="description" content="了解 Meadow Zoo 的品牌理念、四季動物設計概念、毛絨材質與尺寸規格，以及禮物包裝與物流配送須知。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand-logo" aria-label="Meadow Zoo 首頁">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+            <circle cx="8" cy="8" r="2.2"></circle>
+            <circle cx="16" cy="8" r="2.2"></circle>
+            <circle cx="6" cy="13" r="2"></circle>
+            <circle cx="18" cy="13" r="2"></circle>
+            <ellipse cx="12" cy="15.5" rx="4.5" ry="3.8"></ellipse>
+          </svg>
+        </span>
+        <span>Meadow Zoo</span>
+      </a>
+
+      <div class="header-actions">
+        <button type="button" class="cart-trigger" id="cart-open-btn" aria-label="開啟購物車">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="9" cy="21" r="1"></circle>
+            <circle cx="20" cy="21" r="1"></circle>
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+          </svg>
+          <span class="cart-trigger-text">Cart</span>
+          <span class="cart-badge" id="cart-badge">0</span>
+        </button>
+
+        <button type="button" class="nav-toggle" id="nav-toggle" aria-label="切換導覽選單" aria-expanded="false" aria-controls="primary-nav">
+          <span class="nav-toggle-bars" aria-hidden="true">
+            <span></span>
+            <span></span>
+            <span></span>
+          </span>
+        </button>
+      </div>
+
+      <nav class="site-nav" id="primary-nav" aria-label="主要導覽">
+        <ul class="nav-list">
+          <li><a href="index.html" class="nav-link">Home</a></li>
+          <li><a href="collections.html" class="nav-link">Explore the Zoo</a></li>
+          <li><a href="about.html" class="nav-link active" aria-current="page">Our Story</a></li>
+          <li><a href="order.html" class="nav-link">Make a Friend</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <span class="section-kicker">Our Story</span>
+        <h1>Meadow Zoo Brand Story</h1>
+        <p>以自然草地（Meadow）與動物園（Zoo）為靈感，為房間、書桌與禮物時刻帶來剛剛好的溫暖陪伴。</p>
+      </div>
+    </section>
+
+    <!-- 品牌理念 -->
+    <section class="section" aria-labelledby="story-title">
+      <div class="container about-grid">
+        <article class="info-card">
+          <span class="section-kicker">Brand Philosophy</span>
+          <h2 id="story-title" style="color: var(--color-primary);">A Friend for Every Season</h2>
+          <p>
+            Meadow Zoo 相信毛絨夥伴不只是娃娃，而是陪你度過讀書夜、工作日常與節慶紀念的安靜朋友。我們將「四季自然風景」融入角色配件與色調設計，讓每個季節都有一位值得收藏的小動物。
+          </p>
+          <p style="margin-bottom: 0;">
+            同時，我們堅持公開明確的尺寸、材質與單一價格，省去來回私訊的不確定感，讓購買與送禮體驗輕鬆又自在。
+          </p>
+        </article>
+
+        <article class="info-card">
+          <span class="section-kicker">Seasonal Design Concept</span>
+          <h2 style="color: var(--color-primary);">四季動物角色企劃</h2>
+          <ul class="info-list">
+            <li><strong>Spring 春季園區</strong>：以小雛菊與雨後草地為題，帶來輕盈清新感（Daisy Bunny、Mint Frog）。</li>
+            <li><strong>Summer 夏季園區</strong>：陽光海灣與藍色夏日配件，充滿朝氣與微笑（Sunny Seal、Coco Duck）。</li>
+            <li><strong>Autumn 秋季園區</strong>：溫暖橘棕與落葉林間氛圍，最適合秋日抱枕伴讀（Maple Fox、Hazel Hedgehog）。</li>
+            <li><strong>Winter 冬季園區</strong>：紅色圍巾與雪地耳罩，點亮歲末交換禮物時光（Snowy Bear、Frosty Penguin）。</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- 材質與品質 -->
+    <section class="section section-alt" aria-labelledby="materials-title">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Materials, Size &amp; Quality</span>
+          <h2 class="section-title" id="materials-title">材質手感與品質把關</h2>
+          <p class="section-subtitle">三種親膚毛絨面料皆經過細緻縫線檢查，適合日常擺放與輕柔擁抱。</p>
+        </div>
+
+        <div class="about-grid">
+          <article class="info-card">
+            <h3>精選布料手感說明</h3>
+            <ul class="info-list">
+              <li><strong>Polyester Plush</strong>：滑順蓬鬆、不易變形，適合立體造型與細緻配件（Daisy Bunny、Maple Fox、Frosty Penguin）。</li>
+              <li><strong>Soft Plush</strong>：極致柔軟綿密、觸感療癒，抱在懷裡最舒服（Mint Frog、Coco Duck、Hazel Hedgehog、Snowy Bear）。</li>
+              <li><strong>Short Plush</strong>：短絨細緻且不易卡灰塵，擺放在書桌或床頭好整理（Sunny Seal）。</li>
+            </ul>
+          </article>
+
+          <article class="info-card">
+            <h3>尺寸量測與品管標準</h3>
+            <ul class="info-list">
+              <li>所有尺寸皆為實際站姿／坐姿高度量測，介於 <strong>18 cm ～ 22 cm</strong> 之間，剛好適合桌面或隨身擺拍。</li>
+              <li>出貨前皆逐一檢查五官對稱度、配件縫線與填充飽滿度，確保每隻夥伴以最佳狀態抵達你身邊。</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 禮物包裝與配送須知 -->
+    <section class="section" aria-labelledby="shipping-title">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Gift Wrapping &amp; Shipping Info</span>
+          <h2 class="section-title" id="shipping-title">禮物包裝與物流配送須知</h2>
+          <p class="section-subtitle">清楚透明的運費、免運門檻與出貨天數，安心規劃你的送禮日程。</p>
+        </div>
+
+        <div class="about-grid">
+          <article class="info-card">
+            <h3>禮物包裝加購服務（+ NT$ 50）</h3>
+            <ul class="info-list">
+              <li>加購價 <strong>NT$ 50／筆</strong>，包含質感禮物盒、溫暖色系緞帶包裝與手寫風格祝福小卡。</li>
+              <li>可於訂購頁面（<code>order.html</code>）勾選加購，並在訂單備註欄填寫想代寫的小卡祝福語。</li>
+            </ul>
+          </article>
+
+          <article class="info-card">
+            <h3>配送方式、運費與出貨時程</h3>
+            <ul class="info-list">
+              <li><strong>超商取貨（7-ELEVEN／全家）</strong>：運費 <strong>NT$ 60</strong></li>
+              <li><strong>宅配到府</strong>：運費 <strong>NT$ 100</strong></li>
+              <li><strong>免運優惠</strong>：單筆商品小計滿 <strong>NT$ 1,200</strong> 即享免運！</li>
+              <li><strong>出貨與送達時間</strong>：確認付款後 <strong>2～3 個工作天</strong>內出貨，出貨後約 <strong>1～3 個工作天</strong>送達指定門市或地址。</li>
+            </ul>
+          </article>
+        </div>
+
+        <div style="text-align: center; margin-top: 2rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem;">
+          <a href="collections.html" class="btn btn-primary">Explore the Zoo</a>
+          <a href="order.html" class="btn btn-outline">前往線上訂購</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <div class="footer-brand">Meadow Zoo</div>
+        <p class="footer-slogan">A Friend for Every Season · © 2026 Meadow Zoo. All rights reserved.</p>
+      </div>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="collections.html">Explore the Zoo</a>
+        <a href="order.html">Make a Friend</a>
+        <a href="https://www.instagram.com/meadowzoo.official/" target="_blank" rel="noopener noreferrer">Instagram @meadowzoo.official</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 全站共用購物車 Modal -->
+  <div class="modal-backdrop" id="cart-modal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="cart-modal-title">
+    <div class="modal-dialog modal-dialog-cart">
+      <div class="modal-header">
+        <h2 id="cart-modal-title" style="margin-bottom: 0; font-size: 1.35rem; color: var(--color-primary);">你的 Meadow Zoo 購物車</h2>
+        <button type="button" class="modal-close" id="cart-close-btn" aria-label="關閉購物車">×</button>
+      </div>
+      <div id="cart-modal-body"></div>
+    </div>
+  </div>
+
+  <div class="toast-banner" id="toast-banner" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Explore the Zoo — Meadow Zoo</title>
+  <meta name="description" content="瀏覽 Meadow Zoo 全系列春、夏、秋、冬四季毛絨動物夥伴，查看尺寸、材質與 Meet Your Friend 角色故事。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand-logo" aria-label="Meadow Zoo 首頁">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+            <circle cx="8" cy="8" r="2.2"></circle>
+            <circle cx="16" cy="8" r="2.2"></circle>
+            <circle cx="6" cy="13" r="2"></circle>
+            <circle cx="18" cy="13" r="2"></circle>
+            <ellipse cx="12" cy="15.5" rx="4.5" ry="3.8"></ellipse>
+          </svg>
+        </span>
+        <span>Meadow Zoo</span>
+      </a>
+
+      <div class="header-actions">
+        <button type="button" class="cart-trigger" id="cart-open-btn" aria-label="開啟購物車">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="9" cy="21" r="1"></circle>
+            <circle cx="20" cy="21" r="1"></circle>
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+          </svg>
+          <span class="cart-trigger-text">Cart</span>
+          <span class="cart-badge" id="cart-badge">0</span>
+        </button>
+
+        <button type="button" class="nav-toggle" id="nav-toggle" aria-label="切換導覽選單" aria-expanded="false" aria-controls="primary-nav">
+          <span class="nav-toggle-bars" aria-hidden="true">
+            <span></span>
+            <span></span>
+            <span></span>
+          </span>
+        </button>
+      </div>
+
+      <nav class="site-nav" id="primary-nav" aria-label="主要導覽">
+        <ul class="nav-list">
+          <li><a href="index.html" class="nav-link">Home</a></li>
+          <li><a href="collections.html" class="nav-link active" aria-current="page">Explore the Zoo</a></li>
+          <li><a href="about.html" class="nav-link">Our Story</a></li>
+          <li><a href="order.html" class="nav-link">Make a Friend</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <span class="section-kicker">Seasonal Collection</span>
+        <h1>Explore the Zoo</h1>
+        <p>挑選春天、夏天、秋天或冬天園區的動物夥伴，點擊卡片即可閱讀角色小故事並加入購物車。</p>
+      </div>
+    </section>
+
+    <section class="section" aria-label="季節分類篩選與全系列商品">
+      <div class="container">
+        <div class="filter-bar" role="group" aria-label="依季節篩選動物夥伴">
+          <button type="button" class="filter-btn active" data-season="all">All</button>
+          <button type="button" class="filter-btn" data-season="spring">Spring</button>
+          <button type="button" class="filter-btn" data-season="summer">Summer</button>
+          <button type="button" class="filter-btn" data-season="autumn">Autumn</button>
+          <button type="button" class="filter-btn" data-season="winter">Winter</button>
+        </div>
+
+        <div class="product-grid" id="collections-grid">
+          <!-- 由 script.js 依商品主檔與季節篩選渲染，並確保初始可見 -->
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <div class="footer-brand">Meadow Zoo</div>
+        <p class="footer-slogan">A Friend for Every Season · © 2026 Meadow Zoo. All rights reserved.</p>
+      </div>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="about.html">Our Story</a>
+        <a href="order.html">Make a Friend</a>
+        <a href="https://www.instagram.com/meadowzoo.official/" target="_blank" rel="noopener noreferrer">Instagram @meadowzoo.official</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 商品詳情 Modal -->
+  <div class="modal-backdrop" id="product-modal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="modal-product-name">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <span class="season-badge" id="modal-product-season">Spring</span>
+        <button type="button" class="modal-close" id="modal-close-btn" aria-label="關閉商品詳情">×</button>
+      </div>
+      <div class="modal-product-grid">
+        <img src="images/placeholder.svg" alt="商品詳情圖片" class="modal-product-image" id="modal-product-image">
+        <div>
+          <h2 id="modal-product-name">Daisy Bunny</h2>
+          <p class="product-price" id="modal-product-price">NT$ 680</p>
+          <div class="product-specs">
+            <span class="spec-chip" id="modal-product-size">尺寸：20 cm</span>
+            <span class="spec-chip" id="modal-product-material">材質：Polyester Plush</span>
+          </div>
+          <div class="meet-friend-box">
+            <h4>Meet Your Friend</h4>
+            <p id="modal-product-story" style="margin-bottom: 0;"></p>
+          </div>
+          <div class="product-actions">
+            <button type="button" class="btn btn-secondary" id="modal-add-cart-btn" data-product-id="">Add to Cart</button>
+            <a href="order.html" class="btn btn-primary" id="modal-order-now-btn">Order Now</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 全站共用購物車 Modal -->
+  <div class="modal-backdrop" id="cart-modal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="cart-modal-title">
+    <div class="modal-dialog modal-dialog-cart">
+      <div class="modal-header">
+        <h2 id="cart-modal-title" style="margin-bottom: 0; font-size: 1.35rem; color: var(--color-primary);">你的 Meadow Zoo 購物車</h2>
+        <button type="button" class="modal-close" id="cart-close-btn" aria-label="關閉購物車">×</button>
+      </div>
+      <div id="cart-modal-body"></div>
+    </div>
+  </div>
+
+  <div class="toast-banner" id="toast-banner" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>

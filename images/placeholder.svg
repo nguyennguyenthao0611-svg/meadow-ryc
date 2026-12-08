@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450" role="img" aria-labelledby="placeholder-title">
+  <title id="placeholder-title">Meadow Zoo Plush Toy Placeholder</title>
+  <defs>
+    <linearGradient id="meadowGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FAF6F0" />
+      <stop offset="100%" stop-color="#E9F1EB" />
+    </linearGradient>
+  </defs>
+  <rect width="600" height="450" rx="24" fill="url(#meadowGrad)" />
+  <circle cx="300" cy="200" r="110" fill="#FFFFFF" stroke="#E6DFD3" stroke-width="3" />
+  <!-- Gentle paw & leaf motif -->
+  <g fill="#4A7C59" opacity="0.88">
+    <ellipse cx="300" cy="222" rx="34" ry="28" />
+    <circle cx="262" cy="176" r="13" />
+    <circle cx="288" cy="158" r="13" />
+    <circle cx="316" cy="158" r="13" />
+    <circle cx="340" cy="178" r="13" />
+  </g>
+  <path d="M358 134c16-14 36-10 40 6-14 14-34 10-40-6z" fill="#E87A5D" opacity="0.9" />
+  <text x="300" y="346" text-anchor="middle" font-family="Nunito, 'Noto Sans TC', sans-serif" font-size="22" font-weight="700" fill="#4A7C59">
+    Meadow Zoo
+  </text>
+  <text x="300" y="378" text-anchor="middle" font-family="Nunito, 'Noto Sans TC', sans-serif" font-size="15" font-weight="600" fill="#6B655D">
+    A Friend for Every Season · Image Placeholder
+  </text>
+</svg>
