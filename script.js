@@ -29,7 +29,7 @@
       size: '20 cm',
       material: 'Polyester Plush',
       price: 680,
-      image: PLACEHOLDER_IMAGE,
+      image: 'images/daisy-bunny.jpg',
       alt: 'Daisy Bunny 戴著小雛菊裝飾的白色兔子毛絨玩具'
     },
     {
@@ -55,7 +55,7 @@
       size: '20 cm',
       material: 'Short Plush',
       price: 650,
-      image: PLACEHOLDER_IMAGE,
+      image: 'images/sunny-seal.jpg',
       alt: 'Sunny Seal 搭配藍色夏日配件的白色小海豹毛絨玩具'
     },
     {
@@ -81,7 +81,7 @@
       size: '22 cm',
       material: 'Polyester Plush',
       price: 790,
-      image: PLACEHOLDER_IMAGE,
+      image: 'images/maple-fox.jpg',
       alt: 'Maple Fox 喜歡收集楓葉的橘色小狐狸毛絨玩具'
     },
     {
@@ -107,7 +107,7 @@
       size: '22 cm',
       material: 'Soft Plush',
       price: 890,
-      image: PLACEHOLDER_IMAGE,
+      image: 'images/snowy-bear.jpg',
       alt: 'Snowy Bear 搭配紅色圍巾的白色北極熊毛絨玩具'
     },
     {
