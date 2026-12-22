@@ -12,8 +12,14 @@
   var FREE_SHIPPING_THRESHOLD = 1200;
   var GIFT_WRAP_FEE = 50;
   var SHIPPING_RATES = {
-    cvs: 60,
+    '711': 60,
+    family: 60,
     delivery: 100
+  };
+  var SHIPPING_LABELS = {
+    '711': '7-ELEVEN 超商取貨',
+    family: '全家超商取貨',
+    delivery: '宅配到府'
   };
   var PLACEHOLDER_IMAGE = 'images/placeholder.svg';
 
@@ -23,6 +29,8 @@
       id: 'daisy-bunny',
       season: 'spring',
       seasonLabel: 'Spring',
+      tag: 'BEST SELLER',
+      tagClass: 'tag-bestseller',
       name: 'Daisy Bunny',
       story: '戴著小雛菊裝飾的白色兔子，象徵春天的花朵與新的開始。',
       meetYourFriend: '我是 Daisy Bunny！最喜歡在暖陽微風的春日草地上野餐，頭上的小雛菊是我每天早起採摘的幸運花飾。無論是放在書桌陪伴讀書，或送給迎向新生活的朋友，我都能帶來滿滿好心情。',
@@ -36,19 +44,23 @@
       id: 'mint-frog',
       season: 'spring',
       seasonLabel: 'Spring',
+      tag: 'NEW',
+      tagClass: 'tag-new',
       name: 'Mint Frog',
       story: '可愛的綠色小青蛙，喜歡探索雨後的花園。',
       meetYourFriend: '我是 Mint Frog！剛下過春雨的花園是我最愛的冒險基地，帶著清新薄荷綠的 Soft Plush 絨毛，摸起來就像春天的嫩葉一樣舒服柔軟。',
       size: '18 cm',
       material: 'Soft Plush',
       price: 590,
-      image: PLACEHOLDER_IMAGE,
-      alt: 'Mint Frog 喜歡探索雨後花園的綠色小青蛙毛絨玩具'
+      image: 'images/mint-frog.jpg',
+      alt: 'Mint Frog 頭戴小雛菊、坐在荷葉上的綠色小青蛙毛絨玩偶'
     },
     {
       id: 'sunny-seal',
       season: 'summer',
       seasonLabel: 'Summer',
+      tag: 'SEASONAL',
+      tagClass: 'tag-seasonal',
       name: 'Sunny Seal',
       story: '白色小海豹，喜歡陽光與海洋，搭配藍色夏日配件。',
       meetYourFriend: '我是 Sunny Seal！總愛躺在海灣沙灘上曬太陽，身上別著亮眼的藍色夏日配件。短毛絨布料清爽細緻，陪你度過每個熱情晴朗的夏日時光。',
@@ -62,19 +74,23 @@
       id: 'coco-duck',
       season: 'summer',
       seasonLabel: 'Summer',
+      tag: 'NEW',
+      tagClass: 'tag-new',
       name: 'Coco Duck',
       story: '黃色小鴨，喜歡探索海邊，呈現活潑的夏日氣氛。',
       meetYourFriend: '我是 Coco Duck！擁有像陽光一樣明亮的黃色絨毛，最喜歡跟著海浪節奏搖搖晃晃散步。只要我在身邊，每天都像在海邊度假一樣輕鬆愉快！',
       size: '18 cm',
       material: 'Soft Plush',
       price: 590,
-      image: PLACEHOLDER_IMAGE,
-      alt: 'Coco Duck 活潑夏日風格的黃色小鴨毛絨玩具'
+      image: 'images/coco-duck.jpg',
+      alt: 'Coco Duck 戴著藍色帽子與藍色圍巾、胸前掛著小相機的黃色小鴨毛絨玩偶'
     },
     {
       id: 'maple-fox',
       season: 'autumn',
       seasonLabel: 'Autumn',
+      tag: 'BEST SELLER',
+      tagClass: 'tag-bestseller',
       name: 'Maple Fox',
       story: '橘色小狐狸，喜歡收集楓葉及探索森林。',
       meetYourFriend: '我是 Maple Fox！每到秋天就會帶著小背包到森林裡尋找形狀最完美的橘紅楓葉。22 cm 的蓬鬆抱感，最適合在微涼的秋夜裡一起窩在沙發追劇看書。',
@@ -88,19 +104,23 @@
       id: 'hazel-hedgehog',
       season: 'autumn',
       seasonLabel: 'Autumn',
+      tag: 'SEASONAL',
+      tagClass: 'tag-seasonal',
       name: 'Hazel Hedgehog',
       story: '棕色小刺蝟，喜歡躲在秋天的落葉下休息。',
       meetYourFriend: '我是 Hazel Hedgehog！別看我是小刺蝟，其實背上的絨毛超級柔軟好摸喔！最喜歡鑽進暖烘烘的落葉堆裡打盹，是桌面最安靜療癒的守護夥伴。',
       size: '18 cm',
       material: 'Soft Plush',
       price: 720,
-      image: PLACEHOLDER_IMAGE,
-      alt: 'Hazel Hedgehog 喜歡在秋天落葉下休息的棕色小刺蝟毛絨玩具'
+      image: 'images/hazel-hedgehog.jpg',
+      alt: 'Hazel Hedgehog 戴著橘棕色圍巾、置身秋天落葉中的棕色刺蝟毛絨玩偶'
     },
     {
       id: 'snowy-bear',
       season: 'winter',
       seasonLabel: 'Winter',
+      tag: 'BEST SELLER',
+      tagClass: 'tag-bestseller',
       name: 'Snowy Bear',
       story: '白色北極熊，搭配紅色圍巾，帶來溫暖的冬季感。',
       meetYourFriend: '我是 Snowy Bear！雪白的絨毛配上亮眼的暖紅圍巾，就是為了替寒冷的冬天送來大大的擁抱。無論是聖誕交換禮物或冬日陪伴，我都是最暖心的選擇。',
@@ -114,14 +134,16 @@
       id: 'frosty-penguin',
       season: 'winter',
       seasonLabel: 'Winter',
+      tag: 'NEW',
+      tagClass: 'tag-new',
       name: 'Frosty Penguin',
       story: '戴著淺藍色耳罩的小企鵝，象徵冬天的雪地。',
       meetYourFriend: '我是 Frosty Penguin！戴著最喜歡的淺藍色毛絨耳罩，準備好陪你在雪白季節裡一起散步！圓滾滾的身材讓每一次握在手心都充滿幸福感。',
       size: '20 cm',
       material: 'Polyester Plush',
       price: 850,
-      image: PLACEHOLDER_IMAGE,
-      alt: 'Frosty Penguin 戴著淺藍色耳罩的小企鵝毛絨玩具'
+      image: 'images/frosty-penguin.jpg',
+      alt: 'Frosty Penguin 戴著藍色耳罩與藍色圍巾、在冬季雪景中的黑白企鵝毛絨玩偶'
     }
   ];
 
@@ -338,6 +360,7 @@
         '<div class="product-media" data-open-modal="' + product.id + '">' +
           '<img src="' + product.image + '" alt="' + product.alt + '">' +
           '<span class="season-badge season-' + product.season + '">' + product.seasonLabel + '</span>' +
+          (product.tag ? '<span class="product-tag ' + product.tagClass + '">' + product.tag + '</span>' : '') +
         '</div>' +
         '<div class="product-body">' +
           '<h3 class="product-title">' +
@@ -636,8 +659,21 @@
     var cart = getCart();
     if (cart.length === 0) {
       listEl.innerHTML =
-        '<div class="alert-box alert-info" style="margin-bottom: 0;">' +
-          '目前訂購清單中尚未加入商品，請使用下方「加選其他季節夥伴」或回到 <a href="collections.html" style="text-decoration: underline;">Explore the Zoo</a> 挑選！' +
+        '<div class="order-empty-state">' +
+          '<span class="order-empty-icon" aria-hidden="true">' +
+            '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' +
+              '<path d="M5 11l4-7"></path>' +
+              '<path d="M19 11l-4-7"></path>' +
+              '<path d="M2 11h20"></path>' +
+              '<path d="M3.5 11l1.6 7.4a2 2 0 0 0 2 1.6h9.8a2 2 0 0 0 2-1.6l1.6-7.4"></path>' +
+              '<path d="M9 11l1 9"></path>' +
+              '<path d="M15 11l-1 9"></path>' +
+            '</svg>' +
+          '</span>' +
+          '<div class="order-empty-copy">' +
+            '<p class="order-empty-title">購物車裡還沒有小夥伴！</p>' +
+            '<p class="order-empty-desc">快到 <a href="collections.html">Explore the Zoo</a> 挑選一位喜歡的動物朋友吧！</p>' +
+          '</div>' +
         '</div>';
       return;
     }
@@ -798,7 +834,7 @@
         var p = PRODUCTS[j];
         optionsHtml +=
           '<option value="' + p.id + '">' +
-            p.name + '（' + p.seasonLabel + ' · ' + formatCurrency(p.price) + '）' +
+            p.name + ' — ' + formatCurrency(p.price) + '（' + p.seasonLabel + '）' +
           '</option>';
       }
       quickSelect.innerHTML = optionsHtml;
@@ -823,8 +859,31 @@
     }
 
     var shippingSelect = document.getElementById('shipping-method');
+    var shippingAddressInput = document.getElementById('shipping-address');
+    var shippingAddressHint = document.getElementById('shipping-address-hint');
+
+    function syncShippingAddressHint() {
+      if (!shippingSelect) {
+        return;
+      }
+      var isDelivery = shippingSelect.value === 'delivery';
+      var hintText = isDelivery
+        ? '請輸入完整收件地址。'
+        : '請輸入超商門市名稱與店號。';
+      if (shippingAddressInput) {
+        shippingAddressInput.setAttribute('placeholder', hintText);
+      }
+      if (shippingAddressHint) {
+        shippingAddressHint.textContent = hintText;
+      }
+    }
+
     if (shippingSelect) {
-      shippingSelect.addEventListener('change', updateOrderSummary);
+      syncShippingAddressHint();
+      shippingSelect.addEventListener('change', function () {
+        syncShippingAddressHint();
+        updateOrderSummary();
+      });
     }
 
     // Event delegation for Step 1 quantity & remove controls
@@ -898,7 +957,7 @@
       var calc = updateOrderSummary();
       var orderId = generateOrderId();
       var shippingLabel =
-        shippingMethodVal === 'delivery' ? '宅配到府' : '7-ELEVEN／全家超商取貨';
+        SHIPPING_LABELS[shippingMethodVal] || '7-ELEVEN 超商取貨';
 
       var lines = [
         '【Meadow Zoo 訂購單摘要】',

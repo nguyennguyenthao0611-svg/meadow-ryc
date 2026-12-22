@@ -14,15 +14,7 @@
   <header class="site-header">
     <div class="container header-inner">
       <a href="index.html" class="brand-logo" aria-label="Meadow Zoo 首頁">
-        <span class="brand-mark" aria-hidden="true">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-            <circle cx="8" cy="8" r="2.2"></circle>
-            <circle cx="16" cy="8" r="2.2"></circle>
-            <circle cx="6" cy="13" r="2"></circle>
-            <circle cx="18" cy="13" r="2"></circle>
-            <ellipse cx="12" cy="15.5" rx="4.5" ry="3.8"></ellipse>
-          </svg>
-        </span>
+        <img src="images/meadow-zoo-logo.png" alt="Meadow Zoo 森林小兔品牌 Logo" class="brand-logo-img">
         <span>Meadow Zoo</span>
       </a>
 
@@ -59,24 +51,20 @@
 
   <main>
     <!-- Hero 主視覺區 -->
-    <section class="hero-section">
+    <section class="hero-section" aria-label="Meadow Zoo 主視覺">
       <div class="container hero-grid">
         <div class="hero-content">
-          <span class="section-kicker">New Collection · 四季暖陽動物園</span>
+          <span class="section-kicker hero-kicker">Welcome to our little world</span>
           <h1 class="hero-title">Meadow Zoo</h1>
           <p class="hero-slogan">A Friend for Every Season</p>
+          <p class="hero-tagline">A little friend to make every season warmer.</p>
           <p class="hero-desc">
-            以草地、自然與四季變換為靈感的療癒毛絨玩具品牌。每一隻動物夥伴都標示清楚尺寸、親膚材質與透明價格，陪你度過春花、夏海、秋楓與冬雪的日常時光。
+            以草地、森林與四季變換為靈感的療癒毛絨玩具品牌。每款動物夥伴皆標示清楚尺寸、親膚材質與透明價格，陪你度過春花、夏海、秋楓與冬雪的日常時光。
           </p>
           <div class="hero-actions">
             <a href="collections.html" class="btn btn-primary">Shop Now</a>
             <a href="about.html" class="btn btn-outline">About Us</a>
           </div>
-        </div>
-
-        <div class="hero-visual">
-          <img src="images/meadow-zoo-hero.jpg" alt="Meadow Zoo 入口主視覺插畫：森林草地中的可愛小兔">
-          <span class="hero-badge">首發 8 款季節夥伴 · 滿 NT$ 1,200 免運</span>
         </div>
       </div>
     </section>
@@ -95,6 +83,7 @@
             <div class="product-media" data-open-modal="daisy-bunny">
               <img src="images/daisy-bunny.jpg" alt="Daisy Bunny 戴著小雛菊裝飾的白色兔子毛絨玩具">
               <span class="season-badge season-spring">Spring</span>
+              <span class="product-tag tag-bestseller">BEST SELLER</span>
             </div>
             <div class="product-body">
               <h3 class="product-title">
@@ -120,6 +109,7 @@
             <div class="product-media" data-open-modal="sunny-seal">
               <img src="images/sunny-seal.jpg" alt="Sunny Seal 搭配藍色夏日配件的白色小海豹毛絨玩具">
               <span class="season-badge season-summer">Summer</span>
+              <span class="product-tag tag-seasonal">SEASONAL</span>
             </div>
             <div class="product-body">
               <h3 class="product-title">
@@ -145,6 +135,7 @@
             <div class="product-media" data-open-modal="maple-fox">
               <img src="images/maple-fox.jpg" alt="Maple Fox 喜歡收集楓葉的橘色小狐狸毛絨玩具">
               <span class="season-badge season-autumn">Autumn</span>
+              <span class="product-tag tag-bestseller">BEST SELLER</span>
             </div>
             <div class="product-body">
               <h3 class="product-title">
@@ -170,6 +161,7 @@
             <div class="product-media" data-open-modal="snowy-bear">
               <img src="images/snowy-bear.jpg" alt="Snowy Bear 搭配紅色圍巾的白色北極熊毛絨玩具">
               <span class="season-badge season-winter">Winter</span>
+              <span class="product-tag tag-bestseller">BEST SELLER</span>
             </div>
             <div class="product-body">
               <h3 class="product-title">
@@ -198,42 +190,54 @@
     <section class="section" aria-labelledby="seasonal-heading">
       <div class="container">
         <div class="section-header">
-          <span class="section-kicker">Seasonal Collection</span>
+          <span class="section-kicker">Four Seasons</span>
           <h2 class="section-title" id="seasonal-heading">探索四季動物園園區</h2>
           <p class="section-subtitle">選擇你最喜愛的季節氛圍，遇見專屬的療癒毛絨夥伴。</p>
         </div>
 
         <div class="season-grid">
-          <a href="collections.html?season=spring" class="season-card">
+          <a href="collections.html?season=spring" class="season-card season-card--spring">
             <div>
-              <span class="season-badge season-spring">Spring Zone</span>
+              <div class="season-card-top">
+                <span class="season-badge season-spring">Spring Zone</span>
+                <span class="season-icon" aria-hidden="true">✿</span>
+              </div>
               <h3>Spring 春日花園</h3>
               <p>小雛菊兔與薄荷小青蛙，帶來雨後草地與春花初綻的溫柔氣息。</p>
             </div>
             <span class="season-card-cta">逛逛 Spring 園區 →</span>
           </a>
 
-          <a href="collections.html?season=summer" class="season-card">
+          <a href="collections.html?season=summer" class="season-card season-card--summer">
             <div>
-              <span class="season-badge season-summer">Summer Zone</span>
+              <div class="season-card-top">
+                <span class="season-badge season-summer">Summer Zone</span>
+                <span class="season-icon" aria-hidden="true">☀</span>
+              </div>
               <h3>Summer 陽光海灣</h3>
               <p>Sunny Seal 與 Coco Duck 陪你展開輕快明亮的海洋夏日探險。</p>
             </div>
             <span class="season-card-cta">逛逛 Summer 園區 →</span>
           </a>
 
-          <a href="collections.html?season=autumn" class="season-card">
+          <a href="collections.html?season=autumn" class="season-card season-card--autumn">
             <div>
-              <span class="season-badge season-autumn">Autumn Zone</span>
+              <div class="season-card-top">
+                <span class="season-badge season-autumn">Autumn Zone</span>
+                <span class="season-icon" aria-hidden="true">🍂</span>
+              </div>
               <h3>Autumn 楓葉森林</h3>
               <p>Maple Fox 與 Hazel Hedgehog 在橘紅落葉間收集秋日的小確幸。</p>
             </div>
             <span class="season-card-cta">逛逛 Autumn 園區 →</span>
           </a>
 
-          <a href="collections.html?season=winter" class="season-card">
+          <a href="collections.html?season=winter" class="season-card season-card--winter">
             <div>
-              <span class="season-badge season-winter">Winter Zone</span>
+              <div class="season-card-top">
+                <span class="season-badge season-winter">Winter Zone</span>
+                <span class="season-icon" aria-hidden="true">❄</span>
+              </div>
               <h3>Winter 雪地小屋</h3>
               <p>圍上紅圍巾的北極熊與戴耳罩的小企鵝，為冬夜增添暖心溫度。</p>
             </div>
@@ -243,33 +247,54 @@
       </div>
     </section>
 
-    <!-- Brand Story 品牌簡介與安心承諾 -->
+    <!-- Our Story 品牌故事與 Polaroid 留影 -->
     <section class="section section-alt" aria-labelledby="brand-heading">
       <div class="container">
-        <div class="section-header">
-          <span class="section-kicker">Brand Story &amp; Quality</span>
-          <h2 class="section-title" id="brand-heading">透明貼心的三大購買承諾</h2>
-          <p class="section-subtitle">從桌面日常陪伴到節日送禮，Meadow Zoo 讓每次挑選都安心明瞭。</p>
-        </div>
+        <div class="story-layout">
+          <div class="story-text-col">
+            <span class="section-kicker">Our Story</span>
+            <h2 class="section-title" id="brand-heading">為每個季節留下一份柔軟陪伴</h2>
+            <p class="story-lead">
+              Meadow Zoo 以自然草地與四季故事為靈感，希望每位動物夥伴都能安靜地陪在書桌一角或枕邊，替忙碌的日常點亮微小的幸福感。
+            </p>
+            <div class="story-promises">
+              <div class="story-promise-item">
+                <span class="story-dot" aria-hidden="true"></span>
+                <div>
+                  <strong>透明尺寸與單一售價</strong>
+                  <p>每款清楚標註 18～22 cm 實量高度與 NT$ 590～890 公開價格，挑選不必反覆詢價。</p>
+                </div>
+              </div>
+              <div class="story-promise-item">
+                <span class="story-dot" aria-hidden="true"></span>
+                <div>
+                  <strong>精選三種親膚毛絨面料</strong>
+                  <p>採用 Polyester Plush、Soft Plush 與 Short Plush，手感柔軟綿密且經過縫線品管。</p>
+                </div>
+              </div>
+              <div class="story-promise-item">
+                <span class="story-dot" aria-hidden="true"></span>
+                <div>
+                  <strong>貼心送禮與滿額免運</strong>
+                  <p>可加購禮物盒包裝（+ NT$ 50），付款後 2～3 個工作天內出貨，滿 NT$ 1,200 免運。</p>
+                </div>
+              </div>
+            </div>
+            <div style="margin-top: 1.5rem;">
+              <a href="about.html" class="btn btn-outline">閱讀完整品牌故事 →</a>
+            </div>
+          </div>
 
-        <div class="about-grid">
-          <article class="info-card">
-            <h3>透明尺寸與公開價格</h3>
-            <p>每款夥伴皆明確標示實際高度（18～22 cm）與單一透明售價（NT$ 590～890），不必私訊詢價即可輕鬆挑選。</p>
-          </article>
-
-          <article class="info-card">
-            <h3>親膚布料與出貨時程</h3>
-            <ul class="info-list">
-              <li>精選 Polyester Plush、Soft Plush 與 Short Plush 柔順面料</li>
-              <li>確認付款後 2～3 個工作天內出貨，配送約 1～3 個工作天</li>
-              <li>提供禮物包裝加購（+ NT$ 50）與滿 NT$ 1,200 免運優惠</li>
-            </ul>
-          </article>
-        </div>
-
-        <div style="text-align: center; margin-top: 1.75rem;">
-          <a href="about.html" class="btn btn-outline">認識更多品牌故事與品質細節</a>
+          <div class="polaroid-stack" aria-label="季節夥伴拍立得視覺展示">
+            <figure class="polaroid-card polaroid-tilt-left">
+              <img src="images/daisy-bunny.jpg" alt="Daisy Bunny 在春日庭院中的療癒寫真">
+              <figcaption class="polaroid-caption">Spring · Daisy Bunny</figcaption>
+            </figure>
+            <figure class="polaroid-card polaroid-tilt-right">
+              <img src="images/snowy-bear.jpg" alt="Snowy Bear 在冬日雪林中的療癒寫真">
+              <figcaption class="polaroid-caption">Winter · Snowy Bear</figcaption>
+            </figure>
+          </div>
         </div>
       </div>
     </section>

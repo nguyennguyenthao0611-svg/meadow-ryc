@@ -14,15 +14,7 @@
   <header class="site-header">
     <div class="container header-inner">
       <a href="index.html" class="brand-logo" aria-label="Meadow Zoo 首頁">
-        <span class="brand-mark" aria-hidden="true">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-            <circle cx="8" cy="8" r="2.2"></circle>
-            <circle cx="16" cy="8" r="2.2"></circle>
-            <circle cx="6" cy="13" r="2"></circle>
-            <circle cx="18" cy="13" r="2"></circle>
-            <ellipse cx="12" cy="15.5" rx="4.5" ry="3.8"></ellipse>
-          </svg>
-        </span>
+        <img src="images/meadow-zoo-logo.png" alt="Meadow Zoo 森林小兔品牌 Logo" class="brand-logo-img">
         <span>Meadow Zoo</span>
       </a>
 
@@ -73,9 +65,12 @@
           <div>
             <!-- Step 1 -->
             <section class="order-step-card" aria-labelledby="step1-title">
-              <div class="step-heading">
-                <span class="step-number">Step 1</span>
-                <h2 id="step1-title" style="margin-bottom: 0; font-size: 1.25rem;">Choose Your Friends（確認訂購商品清單）</h2>
+              <div class="step-header-block">
+                <div class="step-title-row">
+                  <span class="step-badge-sm">Step 1</span>
+                  <h2 id="step1-title" class="step-title">Choose Your Friends</h2>
+                </div>
+                <p class="step-subtitle">選擇想帶回家的動物朋友</p>
               </div>
 
               <div class="order-cart-list" id="order-cart-list">
@@ -83,21 +78,24 @@
               </div>
 
               <div class="quick-add-bar">
-                <label for="quick-add-select" style="font-weight: 700;">加選其他季節夥伴（快速補加至清單）</label>
+                <label for="quick-add-select" class="quick-add-label">加選其他季節夥伴</label>
                 <div class="quick-add-controls">
                   <select id="quick-add-select" class="form-control">
                     <!-- 由 script.js 填入商品選項 -->
                   </select>
-                  <button type="button" class="btn btn-secondary" id="quick-add-btn">加入清單</button>
+                  <button type="button" class="btn btn-secondary quick-add-btn" id="quick-add-btn">加入清單</button>
                 </div>
               </div>
             </section>
 
             <!-- Step 2 -->
             <section class="order-step-card" aria-labelledby="step2-title">
-              <div class="step-heading">
-                <span class="step-number">Step 2</span>
-                <h2 id="step2-title" style="margin-bottom: 0; font-size: 1.25rem;">Enter Your Details（填寫收件資料）</h2>
+              <div class="step-header-block">
+                <div class="step-title-row">
+                  <span class="step-badge-sm">Step 2</span>
+                  <h2 id="step2-title" class="step-title">Enter Your Details</h2>
+                </div>
+                <p class="step-subtitle">填寫收件與配送資訊</p>
               </div>
 
               <div id="order-error" class="alert-box alert-error" role="alert" style="display: none;"></div>
@@ -115,32 +113,49 @@
                   </div>
 
                   <div class="form-field">
-                    <label for="customer-email">Email（與 IG 帳號二選一必填）</label>
+                    <label for="customer-email">Email <span class="optional-note">（二選一必填）</span></label>
                     <input type="email" id="customer-email" name="customerEmail" class="form-control" placeholder="example@email.com">
                   </div>
 
                   <div class="form-field">
-                    <label for="customer-ig">Instagram 帳號（與 Email 二選一必填）</label>
+                    <label for="customer-ig">Instagram 帳號 <span class="optional-note">（二選一必填）</span></label>
                     <input type="text" id="customer-ig" name="customerIg" class="form-control" placeholder="例：@your_account">
+                  </div>
+
+                  <div class="form-field form-field-full contact-pair-hint-wrap">
+                    <p class="form-hint contact-pair-hint">Email 或 Instagram 帳號至少填寫一項。</p>
                   </div>
 
                   <div class="form-field">
                     <label for="shipping-method">配送方式 <span class="required-mark">*</span></label>
                     <select id="shipping-method" name="shippingMethod" class="form-control" required>
-                      <option value="cvs">7-ELEVEN／全家超商取貨（NT$ 60）</option>
+                      <option value="711">7-ELEVEN 超商取貨（NT$ 60）</option>
+                      <option value="family">全家超商取貨（NT$ 60）</option>
                       <option value="delivery">宅配到府（NT$ 100）</option>
                     </select>
                   </div>
 
                   <div class="form-field">
                     <label for="shipping-address">收件地址／超商門市 <span class="required-mark">*</span></label>
-                    <input type="text" id="shipping-address" name="shippingAddress" class="form-control" placeholder="超商請填門市名稱與店號，宅配請填完整地址" required>
+                    <input type="text" id="shipping-address" name="shippingAddress" class="form-control" placeholder="請輸入超商門市名稱與店號。" required>
+                    <span class="form-hint" id="shipping-address-hint">請輸入超商門市名稱與店號。</span>
                   </div>
 
                   <div class="form-field form-field-full">
                     <label class="checkbox-field" for="gift-wrap">
                       <input type="checkbox" id="gift-wrap" name="giftWrap">
-                      <span><strong>加購禮物包裝（+ NT$ 50）</strong> — 含禮物盒、裝飾包裝與祝福小卡</span>
+                      <span class="gift-label-content">
+                        <span class="gift-label-icon" aria-hidden="true">
+                          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="20 12 20 22 4 22 4 12"></polyline>
+                            <rect x="2" y="7" width="20" height="5"></rect>
+                            <line x1="12" y1="22" x2="12" y2="7"></line>
+                            <path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"></path>
+                            <path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"></path>
+                          </svg>
+                        </span>
+                        <span><strong>加購禮物包裝（+ NT$ 50）</strong> — 含禮物盒、裝飾包裝與祝福小卡</span>
+                      </span>
                     </label>
                   </div>
 
@@ -155,38 +170,55 @@
 
           <!-- 右側：Step 3 即時自動試算 -->
           <aside class="order-summary-sticky" aria-labelledby="step3-title">
-            <section class="order-step-card">
-              <div class="step-heading">
-                <span class="step-number">Step 3</span>
-                <h2 id="step3-title" style="margin-bottom: 0; font-size: 1.25rem;">Review Your Order（即時自動試算）</h2>
+            <section class="order-step-card step3-card">
+              <div class="step3-header">
+                <div class="step3-title-row">
+                  <span class="step-badge-sm">Step 3</span>
+                  <h2 id="step3-title" class="step3-title">Review Your Order</h2>
+                </div>
+                <p class="step3-subtitle">確認訂單與付款金額</p>
               </div>
 
-              <div class="shipping-notice" id="order-shipping-notice">
-                商品小計滿 NT$ 1,200 即享免運優惠！
+              <div class="shipping-notice-box">
+                <span class="shipping-gift-icon" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="20 12 20 22 4 22 4 12"></polyline>
+                    <rect x="2" y="7" width="20" height="5"></rect>
+                    <line x1="12" y1="22" x2="12" y2="7"></line>
+                    <path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"></path>
+                    <path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"></path>
+                  </svg>
+                </span>
+                <span class="shipping-notice-text" id="order-shipping-notice">商品小計滿 NT$ 1,200 即享免運優惠！</span>
               </div>
 
-              <div class="summary-rows">
-                <div class="summary-row">
-                  <span>商品小計</span>
-                  <strong id="summary-subtotal">NT$ 0</strong>
+              <div class="order-summary-block">
+                <h3 class="summary-section-label">Order Summary</h3>
+
+                <div class="summary-rows">
+                  <div class="summary-row">
+                    <span class="summary-label">商品小計</span>
+                    <strong class="summary-amount" id="summary-subtotal">NT$ 0</strong>
+                  </div>
+                  <div class="summary-row">
+                    <span class="summary-label">禮物包裝費</span>
+                    <strong class="summary-amount" id="summary-gift">NT$ 0</strong>
+                  </div>
+                  <div class="summary-row">
+                    <span class="summary-label">運費</span>
+                    <strong class="summary-amount" id="summary-shipping">NT$ 0</strong>
+                  </div>
                 </div>
-                <div class="summary-row">
-                  <span>禮物包裝費</span>
-                  <strong id="summary-gift">NT$ 0</strong>
-                </div>
-                <div class="summary-row">
-                  <span>運費</span>
-                  <strong id="summary-shipping">NT$ 0</strong>
-                </div>
+
                 <div class="summary-row summary-row-total">
-                  <span>訂單總金額</span>
-                  <span id="summary-total">NT$ 0</span>
+                  <span class="summary-total-label">訂單總金額</span>
+                  <span class="summary-total-amount" id="summary-total">NT$ 0</span>
                 </div>
               </div>
 
-              <p class="form-hint">確認付款後約 2～3 個工作天內出貨，出貨後 1～3 個工作天送達。</p>
+              <p class="form-hint step3-shipping-hint">確認付款後約 2～3 個工作天內出貨，出貨後 1～3 個工作天送達。</p>
 
-              <button type="submit" form="order-form" class="btn btn-primary btn-block" id="submit-order-btn">
+              <button type="submit" form="order-form" class="btn btn-primary btn-block step3-submit-btn" id="submit-order-btn">
                 送出訂購單（Confirm Your Order）
               </button>
             </section>
